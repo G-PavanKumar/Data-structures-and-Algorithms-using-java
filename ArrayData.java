@@ -1,6 +1,4 @@
-package array;
-
-@SuppressWarnings("unchecked")
+//This is a Generic Dynamic Array Data structure which works similar to as ArrayList in Collection framework.
 public class ArrayData<T> {
 	T a[] = (T[]) new Object[10];
 	int t = -1;
