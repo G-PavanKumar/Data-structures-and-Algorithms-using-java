@@ -1,7 +1,7 @@
 //This is a Generic Dynamic Array Data structure which works similar to as ArrayList in Collection framework.
 public class ArrayData<T> {
-	T a[] = (T[]) new Object[10];
-	int t = -1;
+	private T a[] = (T[]) new Object[10];
+	private int t = -1;
 
 	public ArrayData() {}
 
@@ -44,7 +44,7 @@ public class ArrayData<T> {
 			insert(ele);
 		} else {
 			if (index > t) {
-				throw new ArrayIndexOutOfBoundsException(index + " is out of bounds for length " + (t));
+				throw new ArrayIndexOutOfBoundsException(index + " is out of bounds for length " + (t+1));
 			}
 			if (t == a.length) {
 				a = copy();
