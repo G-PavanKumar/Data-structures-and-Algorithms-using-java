@@ -1,8 +1,4 @@
-package array;
-
-import java.util.Arrays;
-
-@SuppressWarnings("unchecked")
+//This is Dynamic array object which works similar to as ArrayList in Collection Framework.
 public class ArrayData<T> {
 	private T a[] = (T[]) new Object[10];
 	private int t = -1;
@@ -49,7 +45,7 @@ public class ArrayData<T> {
 			insert(ele);
 		} else {
 			if (index > t) {
-				throw new ArrayIndexOutOfBoundsException(index + " is out of bounds for length " + (t));
+				throw new ArrayIndexOutOfBoundsException(index + " is out of bounds for length " + (t+1));
 			}
 			if (t == a.length) {
 				a = copy();
@@ -232,8 +228,5 @@ public class ArrayData<T> {
 		}
 		res += "]";
 		return res;
-	}
-	public void dis() {
-		System.out.println(Arrays.toString(a));
 	}
 }
