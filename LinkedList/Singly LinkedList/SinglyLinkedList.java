@@ -1,5 +1,3 @@
-package singly_list;
-
 public class SinglyLinkedList {
 	Node head;
 	Node tail;
@@ -16,6 +14,91 @@ public class SinglyLinkedList {
 		}
 		size++;
 	}
+	
+	public void insertFirst(int ele) {
+		Node node=new Node(ele);
+		if(head==null) {
+			head=tail=node;
+		}else {
+			node.next=head;
+			head=node;
+		}
+		size++;
+	}
+	
+	public void insertAt(int pos,int ele) {
+		if(pos<1 || pos>size) {
+			System.out.println("Invalid position");
+		}
+		else if(pos==1) {
+			insertFirst(ele);
+		}
+		else {
+			Node node=new Node(ele);
+			int c=1;
+			Node temp=head;
+			while(c<pos-1) {
+				c++;
+				temp=temp.next;
+			}
+			node.next=temp.next;
+			temp.next=node;
+			size++;
+		}
+	}
+	
+	public void deleteFirst() {
+		if(head==null) {
+			System.out.println("List is Empty");
+		}
+		else if(head==tail) {
+			head=tail=null;
+			size--;
+		}else {
+			head=head.next;
+			size--;
+		}
+	}
+	
+	public void deleteLast() {
+		if(head==null) {
+			System.out.println("List is Empty");
+		}
+		else if(head==tail) {
+			head=tail=null;
+			size--;
+		}else {
+			Node temp=head;
+			while(temp.next!=tail) {
+				temp=temp.next;
+			}
+			tail=temp;
+			tail.next=null;
+			size--;
+		}
+	}
+	
+	public void deleteAt(int pos) {
+		if(pos<1 || pos>size) {
+			System.out.println("Invalid position");
+		}else if(pos==1) {
+			deleteFirst();
+		}
+		else if(pos==size) {
+			deleteLast();
+		}
+		else {
+			int c=1;
+			Node temp=head;
+			while(c<pos-1) {
+				c++;
+				temp=temp.next;
+			}
+			temp.next=temp.next.next;
+			size--;
+		}
+	}
+	
 	public void display() {
 		if(head==null) {
 			System.out.println("List is empty");
