@@ -103,12 +103,6 @@ public class SinglyLinkedList {
 		if(head==null) {
 			System.out.println("List is Empty");
 		}
-		else if(head.data==ele) {
-			deleteFirst();
-		}
-		else if(tail.data==ele) {
-			deleteLast();
-		}
 		else {
 			Node temp=head;
 			boolean flag=false;
@@ -120,6 +114,12 @@ public class SinglyLinkedList {
 					continue;
 				}
 				temp=temp.next;
+			}
+			if(head.data==ele) {
+				deleteFirst();flag=true;
+			}
+			if(tail.data==ele) {
+				deleteLast();flag=true;
 			}
 			if(!flag) {
 				System.out.println(ele+" is not present in List");
