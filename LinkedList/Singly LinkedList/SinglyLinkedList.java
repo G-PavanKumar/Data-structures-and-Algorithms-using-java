@@ -98,6 +98,34 @@ public class SinglyLinkedList {
 			size--;
 		}
 	}
+
+	public void deleteEle(int ele) {
+		if(head==null) {
+			System.out.println("List is Empty");
+		}
+		else if(head.data==ele) {
+			deleteFirst();
+		}
+		else if(tail.data==ele) {
+			deleteLast();
+		}
+		else {
+			Node temp=head;
+			boolean flag=false;
+			while(temp.next!=tail) {
+				if(temp.next.data==ele) {
+					temp.next=temp.next.next;
+					size--;
+					flag=true;
+					continue;
+				}
+				temp=temp.next;
+			}
+			if(!flag) {
+				System.out.println(ele+" is not present in List");
+			}
+		}
+	}
 	
 	public void display() {
 		if(head==null) {
